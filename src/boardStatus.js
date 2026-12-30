@@ -22,6 +22,16 @@ const withTimeout = (p, ms) => {
   return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error('timed out')), ms); })]).finally(() => clearTimeout(t));
 };
 
+// 403 means the board's site turns this server away (some only answer inside
+// Pakistan). Students can still open that site themselves, so the app sends them there.
+const isBlock = (msg) => /HTTP 403/.test(msg || '');
+const blocked = (s) => Boolean(s) && (isBlock(s.error) || s.lookupBlockedUntil > Date.now());
+
+function lookupFailed(id, err) {
+  state[id].lookupError = `${new Date().toISOString()} ${err.message}`;
+  if (isBlock(err.message)) state[id].lookupBlockedUntil = Date.now() + 6 * 60 * 60 * 1000;
+}
+
 async function check(id) {
   const a = adapters[id];
   const s = state[id];
@@ -64,19 +74,19 @@ function boards() {
     const s = state[b.id];
     return {
       id: b.id, name: b.name, province: b.province, website: b.website, resultUrl: b.resultUrl,
-      supported: Boolean(a), needsCaptcha: Boolean(a && a.needsCaptcha), autoSearch: Boolean(a && a.autoSearch),
+      supported: Boolean(a) && !blocked(s), needsCaptcha: Boolean(a && a.needsCaptcha), autoSearch: Boolean(a && a.autoSearch),
       // one failed check is often just a slow moment; our own copies never go down
       down: Boolean(s && s.failures >= 2 && !a.autoSearch), offline: Boolean(s && s.offline),
-      exams: s ? s.exams : [], note: b.note || null, sms: b.sms || null,
+      exams: s ? s.exams : [], note: b.note || null, sms: b.sms || null, blocked: blocked(s),
     };
   });
 }
 
 function health() {
-  const list = Object.entries(state).map(([id, s]) => ({ id, ok: s.ok, offline: s.offline, failures: s.failures, error: s.error, exams: s.exams.length, checkedAt: s.checkedAt }));
-  return { broken: list.filter((b) => b.failures >= 3).map((b) => b.id), boards: list };
+  const list = Object.entries(state).map(([id, s]) => ({ id, ok: s.ok, offline: s.offline, failures: s.failures, error: s.error, blocked: blocked(s), lookupError: s.lookupError || null, exams: s.exams.length, checkedAt: s.checkedAt }));
+  return { broken: list.filter((b) => b.failures >= 3 && !b.blocked).map((b) => b.id), boards: list };
 }
 
 const saveSeed = () => fs.writeFileSync(SEED, JSON.stringify(Object.fromEntries(Object.entries(state).map(([id, s]) => [id, s.exams])), null, 1));
 
-module.exports = { start, boards, health, checkAll, saveSeed, state };
+module.exports = { start, boards, health, checkAll, saveSeed, state, lookupFailed };

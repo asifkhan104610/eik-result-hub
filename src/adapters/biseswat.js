@@ -1,7 +1,7 @@
 // BISE Swat (Saidu Sharif) — bisess.edu.pk result section, a JSON lookup.
 // The board's answer also carries the date of birth and internal codes; only
 // what a result card shows is passed on.
-const { submit, notFound, AJAX } = require('./common');
+const { openPage, submit, notFound, AJAX } = require('./common');
 
 const PAGE = 'https://bisess.edu.pk/site/home/results-section';
 const API = 'https://bisess.edu.pk/site/home/load_std_info_for_e_dmc_verification';
@@ -17,7 +17,7 @@ function list() {
   const y = new Date().getFullYear();
   return [y, y - 1, y - 2].flatMap((year) => TYPES.map(([c, e, name]) => ({ id: `${c}|${e}|${year}`, label: `${name} ${year}` })));
 }
-const getExams = async () => list();
+const getExams = async () => { await openPage(PAGE); return list(); };
 
 async function lookup({ exam, rollNo }) {
   const [CLASS, EXAM_CODE, YEAR_] = (exam || list()[0].id).split('|');

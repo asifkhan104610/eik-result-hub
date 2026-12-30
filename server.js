@@ -63,6 +63,7 @@ app.get('/api/result', async (req, res) => {
     const result = await adapter.lookup({ exam, rollNo: String(rollNo).trim(), captcha, session });
     res.json(result);
   } catch (err) {
+    status.lookupFailed(board, err);
     res.status(502).json({
       status: 'error',
       // technical detail helps nobody on result day; it stays in the server log

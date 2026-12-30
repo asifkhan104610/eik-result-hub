@@ -249,7 +249,7 @@ function onBoardChange() {
   $('unsupportedCard').hidden = b.supported;
   if (!b.supported) {
     $('unsupportedMsg').textContent =
-      (b.note || 'Direct lookup is not available for this board yet.') +
+      (b.blocked ? "This board's website does not let us search for you, but it opens normally in your own browser." : b.note || 'Direct lookup is not available for this board yet.') +
       ' Use the button below to open the official result page.' + (b.sms ? ` By SMS: ${b.sms}.` : '');
     $('officialLink').href = b.resultUrl || b.website;
   }
