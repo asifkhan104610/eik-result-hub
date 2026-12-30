@@ -1,82 +1,67 @@
-// BISE Rawalpindi — biserwp.edu.pk
-// The board publishes each result as a static page, <exam>/<rollNo>.html, and
-// its homepage script holds both the current exam folder and the valid roll
-// ranges. A missing roll number simply 404s.
-const { UA, retry, fetchHtml, cleanHtml, extractTables, splitTables, extractPairs, htmlToText, pickStudentFields } = require('./utils');
+// BISE Rawalpindi — results.biserawalpindi.edu.pk
+// Every result has a plain address: Result_Detail?p=<roll>&q=<class>&r=<year>.
+// The class and year lists come from the live form.
+const { openPage, submit, notFound, cached } = require('./common');
+const { cleanHtml } = require('./utils');
+const cheerio = require('cheerio');
 
-const BASE = 'https://biserwp.edu.pk/';
-
+const BASE = 'https://results.biserawalpindi.edu.pk/';
 const exams = []; // dynamic
 
-let examCache = { at: 0, list: null, folder: null, ranges: [] };
+const NAMES = {
+  1: '9th Class (SSC-I) — First Annual',
+  2: '10th Class (SSC-II) — First Annual',
+  3: '11th Class (HSSC-I) — First Annual',
+  4: '12th Class (HSSC-II) — First Annual',
+  9: 'Matric (SSC) — Second Annual',
+  10: 'Inter (HSSC) — Second Annual',
+};
 
-// The homepage script reads like:
-//   if ((x > 500000 && x < 563981) || (x > 600000 && x < 660116)) {
-//       var k = "SSC-I-A-2026/" + x + ".html";
-async function loadConfig() {
-  if (examCache.folder && Date.now() - examCache.at < 10 * 60 * 1000) return examCache;
-
-  const html = await fetchHtml(BASE);
-  const folder = (html.match(/var\s+k\s*=\s*"([^"]+?)\/"\s*\+/) || [])[1];
-  if (!folder) throw new Error('BISE Rawalpindi result folder not found (the site may have changed)');
-
-  const ranges = [];
-  for (const m of html.matchAll(/x\s*>\s*(\d{4,7})\s*&&\s*x\s*<\s*(\d{4,7})/g)) {
-    ranges.push([Number(m[1]), Number(m[2])]);
+const getExams = cached(async () => {
+  const { $ } = await openPage(BASE);
+  const opts = (name) => $(`select[name="${name}"] option`).map((_, o) => ({
+    value: $(o).attr('value'), text: $(o).text().trim(), selected: $(o).attr('selected') !== undefined,
+  })).get();
+  const classes = opts('ddl_examtype').filter((c) => NAMES[c.value]);
+  const years = opts('ddl_year').slice(0, 3);
+  if (!classes.length || !years.length) throw new Error('BISE Rawalpindi result form not found (the site may have changed)');
+  const list = [];
+  for (const y of years) {
+    // the board preselects the result it announced last, so that one goes first
+    for (const c of [...classes].sort((a, z) => z.selected - a.selected)) {
+      list.push({ id: `${c.value}|${y.value}`, label: `${NAMES[c.value]} ${y.value}` });
+    }
   }
-
-  const text = htmlToText(html).replace(/\s+/g, ' ');
-  const heading = (text.match(/RESULT OF ([A-Z0-9()\- ]+?EXAMINATION,?\s*(?:19|20)\d{2})/i) || [])[1];
-  const label = heading
-    ? heading.replace(/EXAMINATION,?/i, '').replace(/\s+/g, ' ').trim()
-    : folder.replace(/[-_]/g, ' ');
-
-  examCache = { at: Date.now(), list: [{ id: folder, label }], folder, ranges };
-  return examCache;
-}
-
-async function getExams() {
-  const cfg = await loadConfig();
-  return cfg.list;
-}
+  return list;
+});
 
 async function lookup({ exam, rollNo }) {
-  const cfg = await loadConfig();
-  const folder = exam || cfg.folder;
+  const [cls, year] = (exam || (await getExams())[0].id).split('|');
+  if (!/^\d{1,6}$/.test(rollNo)) return notFound('biserwp', exam, rollNo);
+  const url = `${BASE}Result_Detail?p=${rollNo}&q=${encodeURIComponent(cls)}&r=${encodeURIComponent(year)}`;
+  const html = await (await submit(url, {})).text();
+  if (/No record found/i.test(html)) return notFound('biserwp', exam, rollNo);
 
-  // the board's own page refuses out-of-range roll numbers before requesting
-  if (cfg.ranges.length && !cfg.ranges.some(([lo, hi]) => Number(rollNo) > lo && Number(rollNo) < hi)) {
-    return { status: 'notfound', board: 'biserwp', exam: folder, rollNo };
+  // the page nests its tables, so rows are read from the innermost ones only
+  const $ = cheerio.load(html);
+  const rows = [];
+  $('tr').each((_, tr) => {
+    if ($(tr).find('table').length) return;
+    const cells = $(tr).children('td,th').map((_, c) => $(c).text().replace(/\s+/g, ' ').trim()).get();
+    if (cells.some(Boolean)) rows.push(cells);
+  });
+  const fields = {};
+  const marks = [];
+  for (const cells of rows) {
+    if (cells.length === 2 && !/office use/i.test(cells[0])) fields[cells[0].replace(/:$/, '')] = cells[1];
+    else if (cells.length > 2) marks.push(cells);
   }
-
-  const url = `${BASE}${folder}/${encodeURIComponent(rollNo)}.html`;
-  const res = await retry(() =>
-    fetch(url, { headers: { 'User-Agent': UA, Referer: BASE } })
-  );
-  if (res.status === 404) {
-    return { status: 'notfound', board: 'biserwp', exam: folder, rollNo };
-  }
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const html = await res.text();
-
-  const text = htmlToText(html);
-  const allTables = extractTables(html);
-  const { dataTables } = splitTables(allTables);
-  const pairs = extractPairs(allTables, text, html);
-  const student = pickStudentFields(pairs);
-
-  if (!student.name) {
-    return { status: 'notfound', board: 'biserwp', exam: folder, rollNo };
-  }
-
+  if (!fields['STUDENT NAME']) return notFound('biserwp', exam, rollNo);
   return {
-    status: 'found',
-    board: 'biserwp',
-    exam: folder,
-    rollNo,
-    student,
-    fields: pairs,
-    tables: dataTables,
+    status: 'found', board: 'biserwp', exam, rollNo,
+    student: { rollNo, name: fields['STUDENT NAME'], obtainedMarks: fields['GRAND TOTAL'] || null, status: fields.STATUS || null },
+    fields,
+    tables: marks.length > 1 ? [marks] : [],
     rawHtml: cleanHtml(html),
   };
 }

@@ -1,62 +1,25 @@
-// BISE Peshawar — cloud.bisep.edu.pk ka AJAX endpoint (current/latest result)
-const { fetchHtml, cleanHtml, extractTables, splitTables, extractPairs, htmlToText, pickStudentFields } = require('./utils');
+// BISE Peshawar — cloud.bisep.edu.pk, always the latest announced result.
+// The search needs the page's own token and session cookie.
+const { openPage, submit, notFound, fromCard, cached, AJAX } = require('./common');
+const { htmlToText } = require('./utils');
 
-const BASE = 'https://cloud.bisep.edu.pk/ShowResult.php';
-
-// The board only takes a roll number and always serves the latest announced
-// result; we scrape its homepage heading so the dropdown can show which exam
-// that actually is (e.g. "HSSC Annual-II Examination 2025").
+const BASE = 'https://cloud.bisep.edu.pk/';
 const exams = [];
 
-let examCache = { at: 0, list: null };
-
-async function getExams() {
-  if (examCache.list && Date.now() - examCache.at < 10 * 60 * 1000) return examCache.list;
-  try {
-    const html = await fetchHtml('https://cloud.bisep.edu.pk/');
-    const text = htmlToText(html);
-    const m = text.match(/RESULT\s*[-–:]\s*([A-Z0-9 ,&/-]+?(?:EXAMINATION|EXAM)[ ,]*(?:19|20)\d{2})/i);
-    if (m) {
-      const label = m[1]
-        .toLowerCase()
-        .replace(/\b[a-z]/g, (c) => c.toUpperCase())
-        .replace(/\b(Hssc|Ssc|Hsc)\b/g, (s) => s.toUpperCase())
-        .replace(/\bIi\b/g, 'II')
-        .replace(/\s+/g, ' ')
-        .trim();
-      examCache = { at: Date.now(), list: [{ id: 'current', label }] };
-      return examCache.list;
-    }
-  } catch {
-    // heading scrape is cosmetic — lookups work without it
-  }
-  examCache = { at: Date.now(), list: [] };
-  return examCache.list;
-}
+const getExams = cached(async () => {
+  const { $ } = await openPage(BASE);
+  const m = $('title').text().match(/(H?SSC[^|]*?(?:19|20)\d{2})/i); // "… | HSSC Annual-I Examination 2026 Results"
+  return m ? [{ id: 'current', label: m[1].replace(/\s+Examination/i, '').replace(/\s+/g, ' ').trim() }] : [];
+});
 
 async function lookup({ rollNo }) {
-  const url = `${BASE}?Search=RollNo&RollNo=${encodeURIComponent(rollNo)}`;
-  const html = await fetchHtml(url, { headers: { Referer: 'https://cloud.bisep.edu.pk/' } });
-
-  const text = htmlToText(html);
-  if (/record not found|not found|invalid roll/i.test(text)) {
-    return { status: 'notfound', board: 'bisep', rollNo };
-  }
-
-  const allTables = extractTables(html);
-  const { dataTables } = splitTables(allTables);
-  const pairs = extractPairs(allTables, text, html);
-  const student = pickStudentFields(pairs);
-
-  return {
-    status: 'found',
-    board: 'bisep',
-    rollNo,
-    student,
-    fields: pairs,
-    tables: dataTables,
-    rawHtml: cleanHtml(html),
-  };
+  if (!/^\d{1,8}$/.test(rollNo)) return notFound('bisep', 'current', rollNo);
+  const page = await openPage(BASE);
+  const token = page.$('#ResultToken').attr('value');
+  if (!token) throw new Error('Peshawar board result form not found (the site may have changed)');
+  const html = await (await submit(`${BASE}ShowResult.php?Search=RollNo&RollNo=${rollNo}&token=${encodeURIComponent(token)}`, { page, headers: AJAX })).text();
+  if (/not found|invalid roll/i.test(htmlToText(html))) return notFound('bisep', 'current', rollNo);
+  return fromCard({ board: 'bisep', exam: 'current', rollNo, html });
 }
 
 module.exports = { exams, getExams, lookup };

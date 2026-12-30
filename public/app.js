@@ -9,11 +9,10 @@ const EXPLORE_LINKS = [
 
 // Upcoming results (edit freely — shown in the "Upcoming Results" section)
 const UPCOMING_RESULTS = [
-  { icon: '📘', board: 'Punjab Boards', exam: 'Matric (SSC) Annual 2026' },
-  { icon: '📗', board: 'FBISE', exam: 'SSC-II Annual 2026' },
-  { icon: '📙', board: 'KP Boards', exam: 'Matric (SSC) Annual 2026' },
-  { icon: '📕', board: 'BSEK Karachi', exam: 'Science Group 2026' },
-  { icon: '📒', board: 'All Boards', exam: 'Inter (HSSC) Annual 2026' },
+  { icon: '📗', board: 'FBISE', exam: 'Inter (HSSC) 2nd Annual 2026' },
+  { icon: '📘', board: 'Punjab Boards', exam: 'Inter (HSSC) 2nd Annual 2026' },
+  { icon: '📙', board: 'KP Boards', exam: 'Inter (HSSC) Annual-II 2026' },
+  { icon: '📒', board: 'All Boards', exam: 'Matric (SSC) Annual 2027' },
 ];
 
 // Your WordPress site — the "Result News & Announcements" section shows the
@@ -29,33 +28,67 @@ const $ = (id) => document.getElementById(id);
 
 // ---------- init ----------
 async function init() {
-  const res = await fetch('/api/boards');
-  BOARDS = await res.json();
+  // The result service (and its board list) lives on the same app. On a cold start
+  // or a brief hiccup this can fail — don't let that blank the whole page: catch it,
+  // keep the static sections working, and offer a Retry.
+  try {
+    const res = await fetch('/api/boards');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    BOARDS = await res.json();
+    if (!Array.isArray(BOARDS)) throw new Error('bad board list');
+  } catch (e) {
+    BOARDS = [];
+  }
 
   const sel = $('board');
-  const provinces = [...new Set(BOARDS.map((b) => b.province))];
-  for (const prov of provinces) {
-    const og = document.createElement('optgroup');
-    og.label = prov;
-    for (const b of BOARDS.filter((x) => x.province === prov)) {
-      const opt = document.createElement('option');
-      opt.value = b.id;
-      opt.textContent = b.name + (b.supported ? ' ✓' : '');
-      og.appendChild(opt);
+  if (BOARDS.length) {
+    $('boardNote').hidden = true;
+    $('lookupCard').hidden = false;
+    sel.innerHTML = '';
+    const provinces = [...new Set(BOARDS.map((b) => b.province))];
+    for (const prov of provinces) {
+      const og = document.createElement('optgroup');
+      og.label = prov;
+      for (const b of BOARDS.filter((x) => x.province === prov)) {
+        const opt = document.createElement('option');
+        opt.value = b.id;
+        opt.textContent = b.name + (b.supported ? ' ✓' : '');
+        og.appendChild(opt);
+      }
+      sel.appendChild(og);
     }
-    sel.appendChild(og);
+    sel.onchange = onBoardChange; // assign (not add) so a Retry can't stack listeners
+
+    // default to the board with the most recently announced result
+    const newest = BOARDS.filter((b) => b.supported && b.exams.length)
+      .sort((a, z) => announcedRank(z.exams[0]) - announcedRank(a.exams[0]))[0];
+    if (newest) sel.value = newest.id;
+
+    onBoardChange();
+    renderLatestResults();
+  } else {
+    showBoardsError();
   }
-  sel.addEventListener('change', onBoardChange);
 
-  // default to the board with the most recently announced result
-  const newest = BOARDS.filter((b) => b.supported && b.exams.length)
-    .sort((a, z) => announcedRank(z.exams[0]) - announcedRank(a.exams[0]))[0];
-  if (newest) sel.value = newest.id;
-
-  onBoardChange();
-  renderLatestResults();
   renderUpcoming();
   renderNews();
+}
+
+// Boards couldn't load — keep the page usable and let the student try again.
+function showBoardsError() {
+  $('lookupCard').hidden = true;
+  const note = $('boardNote');
+  note.hidden = false;
+  note.innerHTML = '';
+  note.append(document.createTextNode('⚠️ Result service is waking up or briefly unavailable. Please wait a moment and try again.'));
+  note.appendChild(document.createElement('br'));
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'primary';
+  btn.style.marginTop = '10px';
+  btn.textContent = 'Retry';
+  btn.addEventListener('click', () => { btn.disabled = true; btn.textContent = 'Retrying…'; init(); });
+  note.appendChild(btn);
 }
 
 // ---------- latest / upcoming / news sections ----------
@@ -70,7 +103,8 @@ function latestYear(label) {
 // to the exam year, so a dated 2026 result still outranks an undated 2026 one.
 function announcedRank(exam) {
   if (!exam) return 0;
-  if (exam.announced) return new Date(exam.announced + 'T00:00:00Z').getTime();
+  const day = exam.announced || exam.uploaded;
+  if (day) return new Date(day + 'T00:00:00Z').getTime();
   return Date.UTC(latestYear(exam.label), 0, 1) - 1;
 }
 
@@ -100,10 +134,10 @@ function renderLatestResults() {
     body.firstElementChild.textContent = b.name;
     body.lastElementChild.textContent = exam.label;
     // show the board's own announcement date when it publishes one
-    if (exam.announced) {
+    if (exam.announced || exam.uploaded) {
       const d = document.createElement('div');
       d.className = 'mc-date';
-      d.textContent = 'Announced ' + formatDate(exam.announced);
+      d.textContent = exam.announced ? 'Announced ' + formatDate(exam.announced) : 'Uploaded ' + formatDate(exam.uploaded);
       body.appendChild(d);
     }
     const go = document.createElement('span');
@@ -201,6 +235,12 @@ function onBoardChange() {
   const examSel = $('exam');
   examSel.innerHTML = '';
   if (b.exams && b.exams.length) {
+    if (b.autoSearch) {
+      const opt = document.createElement('option');
+      opt.value = 'auto';
+      opt.textContent = '🔍 Search all groups and exams (recommended)';
+      examSel.appendChild(opt);
+    }
     for (const e of b.exams) {
       const opt = document.createElement('option');
       opt.value = e.id;
@@ -219,12 +259,18 @@ function onBoardChange() {
   if (!b.supported) {
     $('unsupportedMsg').textContent =
       (b.note || 'Direct lookup is not available for this board yet.') +
-      ' Use the button below to open the official result page:';
+      ' Use the button below to open the official result page.' + (b.sms ? ` By SMS: ${b.sms}.` : '');
     $('officialLink').href = b.resultUrl || b.website;
   }
 
   $('boardNote').hidden = true;
-  if (b.supported && b.needsCaptcha) {
+  if (b.supported && b.offline) {
+    $('boardNote').textContent = 'This board has switched off its online results for now. It opens them again when a result is announced.';
+    $('boardNote').hidden = false;
+  } else if (b.supported && b.down) {
+    $('boardNote').textContent = "This board's website is not answering right now, so a search may fail." + (b.sms ? ` By SMS: ${b.sms}.` : '');
+    $('boardNote').hidden = false;
+  } else if (b.supported && b.needsCaptcha) {
     $('boardNote').textContent = b.note || 'This board shows a captcha — type the code from the image below.';
     $('boardNote').hidden = false;
   } else if (b.supported && b.exams.length === 0) {
@@ -291,6 +337,14 @@ $('checkBtn').addEventListener('click', async () => {
   try {
     const r = await lookupOne(rollNo);
     $('singleResult').appendChild(renderResult(r));
+    // the same number can belong to another exam, so every match is shown
+    if (r.more && r.more.length) {
+      const p = document.createElement('p');
+      p.className = 'note';
+      p.textContent = `This roll number appears in ${r.more.length + 1} results. Check the Gazette line and pick the one for your exam.`;
+      $('singleResult').prepend(p);
+      for (const m of r.more) $('singleResult').insertBefore(renderResult(m, true), null);
+    }
     if (r.status === 'badcaptcha') loadCaptcha();
   } catch (e) {
     $('singleResult').appendChild(renderResult({ status: 'error', rollNo, message: e.message }));
@@ -301,7 +355,7 @@ $('checkBtn').addEventListener('click', async () => {
 });
 $('rollNo').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('checkBtn').click(); });
 
-function renderResult(r) {
+function renderResult(r, extra) {
   const wrap = document.createElement('div');
   wrap.className = 'result-card';
 
@@ -311,7 +365,7 @@ function renderResult(r) {
     r.status === 'found' ? `✔ Result found — Roll No ${r.rollNo}` :
     r.status === 'notfound' ? `Roll No ${r.rollNo} — no record found` :
     r.status === 'badcaptcha' ? `Captcha problem: ${r.message || 'please retry with the new image'}` :
-    `Roll No ${r.rollNo} — error: ${r.message || 'unknown error'}`;
+    `Roll No ${r.rollNo} — could not check right now`;
   wrap.appendChild(head);
 
   // "Not found" is usually the right answer for the wrong exam session, so
@@ -345,6 +399,11 @@ function renderResult(r) {
       body.appendChild(p);
     }
 
+    if (b && b.sms) {
+      const p = document.createElement('p');
+      p.textContent = `By SMS: ${b.sms}.`;
+      body.appendChild(p);
+    }
     if (b && (b.resultUrl || b.website)) {
       const a = document.createElement('a');
       a.className = 'btn-link official';
@@ -412,6 +471,11 @@ function renderResult(r) {
     iframe.srcdoc = r.rawHtml;
     det.appendChild(iframe);
     body.appendChild(det);
+  }
+
+  if (extra) {
+    wrap.appendChild(body);
+    return wrap;
   }
 
   // keep-browsing tiles (links to the main website)

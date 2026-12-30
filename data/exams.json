@@ -1,0 +1,813 @@
+{
+ "fbise": [
+  {
+   "id": "SSC-I-2nd",
+   "label": "SSC-I 2nd Annual (2026)"
+  },
+  {
+   "id": "SSC-II-2nd",
+   "label": "SSC-II 2nd Annual (2026)"
+  },
+  {
+   "id": "HSSC-I-TECH",
+   "label": "HSSC-I (INTER-TECH) 1st Annual 2026"
+  },
+  {
+   "id": "HSSC-II-TECH",
+   "label": "HSSC-II (INTER-TECH) 1st Annual 2026"
+  },
+  {
+   "id": "HSSC-URDU",
+   "label": "Urdu International (HONGKONG) 2026 New"
+  },
+  {
+   "id": "HSSC-I",
+   "label": "HSSC-I (2026) 1st Annual 2026"
+  },
+  {
+   "id": "HSSC-II",
+   "label": "HSSC-II (2026) 1st Annual 2026"
+  },
+  {
+   "id": "SSC-I",
+   "label": "SSC-I (2026)"
+  },
+  {
+   "id": "SSC-II",
+   "label": "SSC-II (2026)"
+  },
+  {
+   "id": "HSSC-I-TECH-2nd",
+   "label": "HSSC-I (INTER-TECH) 2nd Annual (2025)"
+  },
+  {
+   "id": "HSSC-II-TECH-2nd",
+   "label": "HSSC-II (INTER-TECH) 2nd Annual (2025)"
+  },
+  {
+   "id": "HSSC-I-2nd",
+   "label": "HSSC-I 2nd Annual (2025)"
+  },
+  {
+   "id": "HSSC-II-2nd",
+   "label": "HSSC-II 2nd Annual (2025)"
+  },
+  {
+   "id": "SSC-I-TECH",
+   "label": "SSC-I (MATRIC-TECH) 2026"
+  },
+  {
+   "id": "SSC-II-TECH",
+   "label": "SSC-II (MATRIC-TECH) 2026"
+  }
+ ],
+ "bisep": [
+  {
+   "id": "current",
+   "label": "HSSC Annual-I 2026"
+  }
+ ],
+ "bisemdn": [
+  {
+   "id": "ssc",
+   "label": "Matric (SSC)"
+  },
+  {
+   "id": "hssc",
+   "label": "Inter (HSSC)"
+  }
+ ],
+ "biek": [
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L1NFLnBkZg",
+   "label": "Science Pre-Engineering (Supplementary) 2026",
+   "announced": null,
+   "uploaded": "2026-12-30",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L1NNLnBkZg",
+   "label": "Science Pre-Medical (Supplementary) 2026",
+   "announced": null,
+   "uploaded": "2026-12-30",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L1NHLnBkZg",
+   "label": "Science General (Supplementary) 2026",
+   "announced": null,
+   "uploaded": "2026-12-30",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L0NNUi5wZGY",
+   "label": "Commerce Regular (Supplementary) 2026",
+   "announced": null,
+   "uploaded": "2026-12-30",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L0NNUC5wZGY",
+   "label": "Commerce Private (Supplementary) 2026",
+   "announced": null,
+   "uploaded": "2026-12-30",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L0hUUi5wZGY",
+   "label": "Humanities Regular (Supplementary) 2026",
+   "announced": null,
+   "uploaded": "2026-12-30",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L0hUUC5wZGY",
+   "label": "Humanities Private (Supplementary) 2026",
+   "announced": null,
+   "uploaded": "2026-12-30",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L0hFLnBkZg",
+   "label": "Home Economics (Supplementary) 2026",
+   "announced": null,
+   "uploaded": "2026-12-30",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9TRy5wZGY",
+   "label": "Science General Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9TTS5wZGY",
+   "label": "Science Pre-Medical Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9DTVIucGRm",
+   "label": "Commerce Regular Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9DTVAucGRm",
+   "label": "Commerce Private Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9IVFIucGRm",
+   "label": "Humanities Regular Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9IVFAucGRm",
+   "label": "Humanities Private Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9IRS5wZGY",
+   "label": "Home Economics Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9TUEVDSUFMLnBkZg",
+   "label": "Special Candidates, Humanities Regular Group 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9SRVNVTFQtR0FaRVRURS1IU0MlMjBQQVJUJTIwLSUyMEklMjAtJTIwUFJFLUVOR0lORUVSSU5HLUFOTlVBTC0yMDI2LnBkZg",
+   "label": "Science Pre-Engineering Part-I 2026",
+   "announced": "2026-10-02",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvQ00tUkVHVUxBUi5wZGY",
+   "label": "Commerce Regular Part-II 2026",
+   "announced": "2026-09-14",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvQ00tUFJJVkFURS5wZGY",
+   "label": "Commerce Private Part-II 2026",
+   "announced": "2026-09-14",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvSFNDLVJFU1VMVC1HQVpFVFRFLVNDSUVOQ0UlMjBHRU5FUkFMLVBBUlQtSUktQU5OVUFMLTIwMjYtQ09NUExFVEUucGRm",
+   "label": "Science General Part-II 2026",
+   "announced": "2026-08-27",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvSFNDJTIwUEFSVC1JSS1SRVNVTFQtR0FaRVRURS1QUkUtRU5HSU5FRVJJTkctQU5OVUFMLTIwMjYtQ09NUExFVEUucGRm",
+   "label": "Science Pre-Engineering Part-II 2026",
+   "announced": "2026-08-17",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvSHVtYW5pdGllcyUyMFJlZ3VsYXIlMjBQYXJ0LUlJJTIwMjAyNi5wZGY",
+   "label": "Humanities Regular Part-II 2026",
+   "announced": "2026-08-07",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvU0NJRU5DRSUyMFBSRS1NRURJQ0FMLnBkZg",
+   "label": "Science Pre-Medical Part-II 2026",
+   "announced": "2026-07-31",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvSHVtYW5pdGllcyUyMFByaXZhdGUucGRm",
+   "label": "Humanities Private Part-II 2026",
+   "announced": "2026-07-31",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvR2F6emV0dGUlMjAyMDI2JTIwSEUucGRm",
+   "label": "Home Economics Part-II 2026",
+   "announced": "2026-07-31",
+   "exam": "ANNUAL 2026 PART-I"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvc3BlY2lhbCUyMGdhenpldHRlJTIwMjAyNi5wZGY",
+   "label": "Special Candidates ( Humanities Regular) Part-II 2026",
+   "announced": "2026-07-31",
+   "exam": "ANNUAL 2026 PART-I"
+  }
+ ],
+ "bsek": [
+  {
+   "id": "L3BkZi9nZW5lcmFsX2dhemV0dGVfMjAyNi5wZGY",
+   "label": "General Group Result 2026"
+  }
+ ],
+ "bisefsd": [
+  {
+   "id": "newest",
+   "label": "SSC 10th Second Annual 2026"
+  },
+  {
+   "id": "matric:76",
+   "label": "Matric — First Annual 2026"
+  },
+  {
+   "id": "matric:75",
+   "label": "Matric — Second Annual 2025"
+  },
+  {
+   "id": "matric:74",
+   "label": "Matric — First Annual 2025"
+  },
+  {
+   "id": "matric:73",
+   "label": "Matric — Supply 2024"
+  },
+  {
+   "id": "matric:72",
+   "label": "Matric — Annual 2024"
+  },
+  {
+   "id": "matric:71",
+   "label": "Matric — Supply 2023"
+  },
+  {
+   "id": "matric:70",
+   "label": "Matric — Annual 2023"
+  },
+  {
+   "id": "matric:69",
+   "label": "Matric — Supply 2022"
+  },
+  {
+   "id": "matric:68",
+   "label": "Matric — Annual 2022"
+  },
+  {
+   "id": "matric:67",
+   "label": "Matric — Supply 2021"
+  },
+  {
+   "id": "inter:76",
+   "label": "Inter — First Annual 2026"
+  },
+  {
+   "id": "inter:75",
+   "label": "Inter — Second Annual 2025"
+  },
+  {
+   "id": "inter:74",
+   "label": "Inter — First Annual 2025"
+  },
+  {
+   "id": "inter:73",
+   "label": "Inter — Second Annual 2024"
+  },
+  {
+   "id": "inter:72",
+   "label": "Inter — First Annual 2024"
+  },
+  {
+   "id": "inter:71",
+   "label": "Inter — Second Annual 2023"
+  },
+  {
+   "id": "inter:70",
+   "label": "Inter — First Annual 2023"
+  },
+  {
+   "id": "inter:69",
+   "label": "Inter — Second Annual 2022"
+  },
+  {
+   "id": "inter:68",
+   "label": "Inter — First Annual 2022"
+  },
+  {
+   "id": "inter:67",
+   "label": "Inter — Special 2021"
+  }
+ ],
+ "biselahore": [
+  {
+   "id": "SSC|0|2026",
+   "label": "Matric (SSC) — Supplementary 2026"
+  },
+  {
+   "id": "SSC|1|2026",
+   "label": "Matric (SSC) — Part-I (ANNUAL) 2026"
+  },
+  {
+   "id": "SSC|2|2026",
+   "label": "Matric (SSC) — Part-II (ANNUAL) 2026"
+  },
+  {
+   "id": "SSC|0|2025",
+   "label": "Matric (SSC) — Supplementary 2025"
+  },
+  {
+   "id": "SSC|1|2025",
+   "label": "Matric (SSC) — Part-I (ANNUAL) 2025"
+  },
+  {
+   "id": "SSC|2|2025",
+   "label": "Matric (SSC) — Part-II (ANNUAL) 2025"
+  },
+  {
+   "id": "SSC|0|2024",
+   "label": "Matric (SSC) — Supplementary 2024"
+  },
+  {
+   "id": "SSC|1|2024",
+   "label": "Matric (SSC) — Part-I (ANNUAL) 2024"
+  },
+  {
+   "id": "SSC|2|2024",
+   "label": "Matric (SSC) — Part-II (ANNUAL) 2024"
+  },
+  {
+   "id": "HSSC|0|2026",
+   "label": "Inter (HSSC) — Supplementary 2026"
+  },
+  {
+   "id": "HSSC|1|2026",
+   "label": "Inter (HSSC) — Part-I (ANNUAL) 2026"
+  },
+  {
+   "id": "HSSC|2|2026",
+   "label": "Inter (HSSC) — Part-II (ANNUAL) 2026"
+  },
+  {
+   "id": "HSSC|0|2025",
+   "label": "Inter (HSSC) — Supplementary 2025"
+  },
+  {
+   "id": "HSSC|1|2025",
+   "label": "Inter (HSSC) — Part-I (ANNUAL) 2025"
+  },
+  {
+   "id": "HSSC|2|2025",
+   "label": "Inter (HSSC) — Part-II (ANNUAL) 2025"
+  },
+  {
+   "id": "HSSC|0|2024",
+   "label": "Inter (HSSC) — Supplementary 2024"
+  },
+  {
+   "id": "HSSC|1|2024",
+   "label": "Inter (HSSC) — Part-I (ANNUAL) 2024"
+  },
+  {
+   "id": "HSSC|2|2024",
+   "label": "Inter (HSSC) — Part-II (ANNUAL) 2024"
+  }
+ ],
+ "bisekt": [
+  {
+   "id": "hssc",
+   "label": "Inter (HSSC) — Latest Announced Result"
+  }
+ ],
+ "bisedik": [
+  {
+   "id": "current",
+   "label": "Inter (HSSC) — Annual-I 2026"
+  }
+ ],
+ "bisegrw": [],
+ "bisedgkhan": [
+  {
+   "id": "current",
+   "label": "SSC (10th Class)& 2nd Annual Examination 2026"
+  }
+ ],
+ "biserwp": [
+  {
+   "id": "9|2026",
+   "label": "Matric (SSC) — Second Annual 2026"
+  },
+  {
+   "id": "1|2026",
+   "label": "9th Class (SSC-I) — First Annual 2026"
+  },
+  {
+   "id": "2|2026",
+   "label": "10th Class (SSC-II) — First Annual 2026"
+  },
+  {
+   "id": "3|2026",
+   "label": "11th Class (HSSC-I) — First Annual 2026"
+  },
+  {
+   "id": "4|2026",
+   "label": "12th Class (HSSC-II) — First Annual 2026"
+  },
+  {
+   "id": "10|2026",
+   "label": "Inter (HSSC) — Second Annual 2026"
+  },
+  {
+   "id": "9|2025",
+   "label": "Matric (SSC) — Second Annual 2025"
+  },
+  {
+   "id": "1|2025",
+   "label": "9th Class (SSC-I) — First Annual 2025"
+  },
+  {
+   "id": "2|2025",
+   "label": "10th Class (SSC-II) — First Annual 2025"
+  },
+  {
+   "id": "3|2025",
+   "label": "11th Class (HSSC-I) — First Annual 2025"
+  },
+  {
+   "id": "4|2025",
+   "label": "12th Class (HSSC-II) — First Annual 2025"
+  },
+  {
+   "id": "10|2025",
+   "label": "Inter (HSSC) — Second Annual 2025"
+  },
+  {
+   "id": "9|2024",
+   "label": "Matric (SSC) — Second Annual 2024"
+  },
+  {
+   "id": "1|2024",
+   "label": "9th Class (SSC-I) — First Annual 2024"
+  },
+  {
+   "id": "2|2024",
+   "label": "10th Class (SSC-II) — First Annual 2024"
+  },
+  {
+   "id": "3|2024",
+   "label": "11th Class (HSSC-I) — First Annual 2024"
+  },
+  {
+   "id": "4|2024",
+   "label": "12th Class (HSSC-II) — First Annual 2024"
+  },
+  {
+   "id": "10|2024",
+   "label": "Inter (HSSC) — Second Annual 2024"
+  }
+ ],
+ "bisesahiwal": [
+  {
+   "id": "1|2026|1",
+   "label": "9th Class (SSC-I) — First Annual 2026"
+  },
+  {
+   "id": "2|2026|1",
+   "label": "10th Class (SSC-II) — First Annual 2026"
+  },
+  {
+   "id": "3|2026|1",
+   "label": "11th Class (HSSC-I) — First Annual 2026"
+  },
+  {
+   "id": "4|2026|1",
+   "label": "12th Class (HSSC-II) — First Annual 2026"
+  },
+  {
+   "id": "2|2026|2",
+   "label": "10th Class (SSC-II) — Second Annual 2026"
+  },
+  {
+   "id": "4|2026|2",
+   "label": "12th Class (HSSC-II) — Second Annual 2026"
+  },
+  {
+   "id": "1|2025|1",
+   "label": "9th Class (SSC-I) — First Annual 2025"
+  },
+  {
+   "id": "2|2025|1",
+   "label": "10th Class (SSC-II) — First Annual 2025"
+  },
+  {
+   "id": "3|2025|1",
+   "label": "11th Class (HSSC-I) — First Annual 2025"
+  },
+  {
+   "id": "4|2025|1",
+   "label": "12th Class (HSSC-II) — First Annual 2025"
+  },
+  {
+   "id": "2|2025|2",
+   "label": "10th Class (SSC-II) — Second Annual 2025"
+  },
+  {
+   "id": "4|2025|2",
+   "label": "12th Class (HSSC-II) — Second Annual 2025"
+  },
+  {
+   "id": "1|2024|1",
+   "label": "9th Class (SSC-I) — First Annual 2024"
+  },
+  {
+   "id": "2|2024|1",
+   "label": "10th Class (SSC-II) — First Annual 2024"
+  },
+  {
+   "id": "3|2024|1",
+   "label": "11th Class (HSSC-I) — First Annual 2024"
+  },
+  {
+   "id": "4|2024|1",
+   "label": "12th Class (HSSC-II) — First Annual 2024"
+  },
+  {
+   "id": "2|2024|2",
+   "label": "10th Class (SSC-II) — Second Annual 2024"
+  },
+  {
+   "id": "4|2024|2",
+   "label": "12th Class (HSSC-II) — Second Annual 2024"
+  }
+ ],
+ "biseswat": [
+  {
+   "id": "M|1|2026",
+   "label": "10th Class (SSC-II) — Annual-I 2026"
+  },
+  {
+   "id": "M|3|2026",
+   "label": "9th Class (SSC-I) — Annual-I 2026"
+  },
+  {
+   "id": "I|2|2026",
+   "label": "12th Class (HSSC-II) — Annual-I 2026"
+  },
+  {
+   "id": "I|1|2026",
+   "label": "11th Class (HSSC-I) — Annual-I 2026"
+  },
+  {
+   "id": "M|2|2026",
+   "label": "10th Class (SSC-II) — Annual-II 2026"
+  },
+  {
+   "id": "M|5|2026",
+   "label": "9th Class (SSC-I) — Annual-II 2026"
+  },
+  {
+   "id": "I|3|2026",
+   "label": "12th Class (HSSC-II) — Annual-II 2026"
+  },
+  {
+   "id": "I|4|2026",
+   "label": "11th Class (HSSC-I) — Annual-II 2026"
+  },
+  {
+   "id": "M|1|2025",
+   "label": "10th Class (SSC-II) — Annual-I 2025"
+  },
+  {
+   "id": "M|3|2025",
+   "label": "9th Class (SSC-I) — Annual-I 2025"
+  },
+  {
+   "id": "I|2|2025",
+   "label": "12th Class (HSSC-II) — Annual-I 2025"
+  },
+  {
+   "id": "I|1|2025",
+   "label": "11th Class (HSSC-I) — Annual-I 2025"
+  },
+  {
+   "id": "M|2|2025",
+   "label": "10th Class (SSC-II) — Annual-II 2025"
+  },
+  {
+   "id": "M|5|2025",
+   "label": "9th Class (SSC-I) — Annual-II 2025"
+  },
+  {
+   "id": "I|3|2025",
+   "label": "12th Class (HSSC-II) — Annual-II 2025"
+  },
+  {
+   "id": "I|4|2025",
+   "label": "11th Class (HSSC-I) — Annual-II 2025"
+  },
+  {
+   "id": "M|1|2024",
+   "label": "10th Class (SSC-II) — Annual-I 2024"
+  },
+  {
+   "id": "M|3|2024",
+   "label": "9th Class (SSC-I) — Annual-I 2024"
+  },
+  {
+   "id": "I|2|2024",
+   "label": "12th Class (HSSC-II) — Annual-I 2024"
+  },
+  {
+   "id": "I|1|2024",
+   "label": "11th Class (HSSC-I) — Annual-I 2024"
+  },
+  {
+   "id": "M|2|2024",
+   "label": "10th Class (SSC-II) — Annual-II 2024"
+  },
+  {
+   "id": "M|5|2024",
+   "label": "9th Class (SSC-I) — Annual-II 2024"
+  },
+  {
+   "id": "I|3|2024",
+   "label": "12th Class (HSSC-II) — Annual-II 2024"
+  },
+  {
+   "id": "I|4|2024",
+   "label": "11th Class (HSSC-I) — Annual-II 2024"
+  }
+ ],
+ "bisemalakand": [
+  {
+   "id": "hssc|1",
+   "label": "11th Class (HSSC) — Annual-I 2026"
+  },
+  {
+   "id": "hssc|2",
+   "label": "12th Class (HSSC) — Annual-I 2026"
+  },
+  {
+   "id": "ssc|3",
+   "label": "9th Class (SSC) — Annual-I 2026"
+  },
+  {
+   "id": "ssc|1",
+   "label": "10th Class (SSC) — Annual-I 2026"
+  }
+ ],
+ "bisebannu": [
+  {
+   "id": "61",
+   "label": "HSSC (11th & 12th) Annual-I 2026"
+  },
+  {
+   "id": "60",
+   "label": "SSC (9th & 10th) Annual-I 2026"
+  },
+  {
+   "id": "59",
+   "label": "HSSC (11th & 12th) Annual-II 2025"
+  },
+  {
+   "id": "58",
+   "label": "SSC (9th & 10th) Annual-II 2025"
+  },
+  {
+   "id": "57",
+   "label": "HSSC (Part-I & Part-II) Annual-I 2025"
+  },
+  {
+   "id": "56",
+   "label": "SSC (9th & 10th) Annual-I 2025"
+  },
+  {
+   "id": "55",
+   "label": "HSSC (11th & 12th) Annual-II 2024"
+  },
+  {
+   "id": "54",
+   "label": "SSC (9th & 10th) Annual-II 2024"
+  }
+ ],
+ "bbiseqta": [
+  {
+   "id": "now|HSSC|2026|2|2",
+   "label": "12th Class (HSSC) — 2nd Annual 2026"
+  },
+  {
+   "id": "now|HSSC|2026|2|1",
+   "label": "11th Class (HSSC) — 2nd Annual 2026"
+  },
+  {
+   "id": "old|SSC|2026|1|2",
+   "label": "10th Class (SSC) — Annual 2026"
+  },
+  {
+   "id": "old|SSC|2026|1|1",
+   "label": "9th Class (SSC) — Annual 2026"
+  },
+  {
+   "id": "old|SSC|2026|2|2",
+   "label": "10th Class (SSC) — Supplementary 2026"
+  },
+  {
+   "id": "old|SSC|2026|2|1",
+   "label": "9th Class (SSC) — Supplementary 2026"
+  },
+  {
+   "id": "old|HSSC|2026|1|2",
+   "label": "12th Class (HSSC) — Annual 2026"
+  },
+  {
+   "id": "old|HSSC|2026|1|1",
+   "label": "11th Class (HSSC) — Annual 2026"
+  },
+  {
+   "id": "old|HSSC|2026|2|2",
+   "label": "12th Class (HSSC) — Supplementary 2026"
+  },
+  {
+   "id": "old|HSSC|2026|2|1",
+   "label": "11th Class (HSSC) — Supplementary 2026"
+  },
+  {
+   "id": "old|SSC|2025|1|2",
+   "label": "10th Class (SSC) — Annual 2025"
+  },
+  {
+   "id": "old|SSC|2025|1|1",
+   "label": "9th Class (SSC) — Annual 2025"
+  },
+  {
+   "id": "old|SSC|2025|2|2",
+   "label": "10th Class (SSC) — Supplementary 2025"
+  },
+  {
+   "id": "old|SSC|2025|2|1",
+   "label": "9th Class (SSC) — Supplementary 2025"
+  },
+  {
+   "id": "old|HSSC|2025|1|2",
+   "label": "12th Class (HSSC) — Annual 2025"
+  },
+  {
+   "id": "old|HSSC|2025|1|1",
+   "label": "11th Class (HSSC) — Annual 2025"
+  },
+  {
+   "id": "old|HSSC|2025|2|2",
+   "label": "12th Class (HSSC) — Supplementary 2025"
+  },
+  {
+   "id": "old|HSSC|2025|2|1",
+   "label": "11th Class (HSSC) — Supplementary 2025"
+  }
+ ],
+ "ajkbise": [
+  {
+   "id": "hssc-ii",
+   "label": "12th Class (HSSC-II) — 1st Annual 2026"
+  },
+  {
+   "id": "ssc-ii",
+   "label": "10th Class (SSC-II) — 1st Annual 2026"
+  }
+ ]
+}

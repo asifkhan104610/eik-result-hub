@@ -16,5 +16,9 @@ module.exports = {
   bisedgkhan: require('./bisedgkhan'),
   biserwp: require('./biserwp'),
   bisesahiwal: require('./bisesahiwal'),
-  biseat: require('./biseat'),
+  biseswat: require('./biseswat'),
+  bisemalakand: require('./bisemalakand'),
+  bisebannu: require('./bisebannu'),
+  bbiseqta: require('./bbiseqta'),
+  ajkbise: require('./ajkbise'),
 };

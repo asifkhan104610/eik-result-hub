@@ -1,0 +1,20 @@
+# Once a day: asks the live app which boards are broken. A failed run makes
+# GitHub e-mail the owner of this repository.
+name: Daily board check
+on:
+  schedule:
+    - cron: '0 4 * * *' # 9 AM in Pakistan
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the live app
+        run: |
+          URL=https://asifkhan104610-eik-result-hub.hf.space/api/health
+          curl -sf --retry 5 --retry-delay 30 --retry-all-errors -m 120 "$URL" > /dev/null
+          # a freshly started app needs three rounds of checks to call a board broken
+          sleep 1500
+          curl -sf --retry 5 --retry-delay 30 --retry-all-errors -m 120 "$URL" > health.json
+          jq -r '.boards[] | select(.failures > 0) | "\(.id): \(.error)"' health.json
+          test "$(jq '.broken | length' health.json)" -eq 0

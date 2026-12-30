@@ -24,11 +24,11 @@ Then open **http://localhost:3000** in your browser.
 ## Features
 
 - Directory of **27 boards** (Federal, KP, Punjab, Sindh, Balochistan, AJK, GB)
-- **Direct lookup** (enter a roll number, see the result on screen) — 14 boards:
-  - Federal Board (FBISE) — SSC/HSSC, annual/tech, all classes
-  - BISE Peshawar, Mardan, Abbottabad, D.I. Khan — KP
-  - BISE Lahore, Rawalpindi, Gujranwala, Faisalabad, Sahiwal, D.G. Khan — Punjab
-  - BSE Karachi (Matric) and BIE Karachi (Inter) — looked up from result gazette PDFs
+- **Direct lookup** (enter a roll number, see the result on screen) — 18 boards. See `src/adapters/index.js`.
+- **Karachi boards (BIEK, BSEK)** are answered from our own copy of the gazettes in `data/gazettes`, searched all at once. `npm run gazettes` refreshes it; the server also does so every 30 minutes.
+- **Link only:** Sargodha (asks for the B-Form number), Multan and Larkana (Google reCAPTCHA), Abbottabad (blocks automated lookups), and boards whose site has no working lookup.
+- `GET /api/health` — which boards are broken right now. Checked daily by GitHub Actions.
+- `npm test` — offline checks of the gazette reader.
 - **Captcha relay** for captcha-protected boards (BISE Lahore, BISE Kohat): the app shows the board's captcha image, you type the code, and the lookup goes through.
 - `npm run check` — health check over every adapter; warns when a board starts offering fewer results than it has before, which is what a silently broken discovery filter looks like.
 - Remaining boards get a direct link to their official result page

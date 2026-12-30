@@ -33,6 +33,10 @@ function renderPageInOrder(pageData) {
     });
 }
 
+async function parsePdf(buf) {
+  return normalizeGazette((await pdfParse(buf, { pagerender: renderPageInOrder })).text);
+}
+
 async function getPdfText(url) {
   const hit = pdfCache.get(url);
   if (hit && Date.now() - hit.at < PDF_TTL) return hit.text;
@@ -43,19 +47,47 @@ async function getPdfText(url) {
     const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: controller.signal });
     if (!res.ok) throw new Error(`Could not download gazette PDF (HTTP ${res.status})`);
     const buf = Buffer.from(await res.arrayBuffer());
-    const parsed = await pdfParse(buf, { pagerender: renderPageInOrder });
-    pdfCache.set(url, { at: Date.now(), text: parsed.text });
-    return parsed.text;
+    const text = await parsePdf(buf);
+    pdfCache.set(url, { at: Date.now(), text });
+    return text;
   } finally {
     clearTimeout(timer);
   }
 }
 
+// Small groups (Home Economics, Special Candidates) come typed differently:
+// "496 005 (350)" for the number and "SIX PAPERS:" for the heading.
+const NUMBER_WORDS = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN'];
+function normalizeGazette(text) {
+  return text
+    .replace(/(?<![\d-])(\d{2,3}) (\d{3})(?=\s*\(\s*\d)/g, '$1$2')
+    .replace(new RegExp(`^[^\\S\\n]*(${NUMBER_WORDS.join('|')})\\s+PAPERS?\\b`, 'gim'), (_, w) => `${NUMBER_WORDS.indexOf(w.toUpperCase()) + 1} Papers`);
+}
+
+// At its end a gazette lists the numbers whose result is held, by reason
+function heldReason(text, rollNo) {
+  const start = text.search(/unfair\s+means\s+are|WITH\s*-?\s*HELD\s+for|Withheld\/UMean/i);
+  if (start < 0) return null;
+  const at = text.slice(start).search(new RegExp('(?<!\\d)' + rollNo + '(?!\\d)(?!\\s*\\()'));
+  if (at < 0) return null;
+  let reason = null;
+  for (const m of text.slice(start, start + at).matchAll(/unfair\s+means\s+are|WITH\s*-?\s*HELD\s+for\s+want\s+of\s+([^\n.]+)|Withheld\/UMean/gi)) {
+    if (m[1]) reason = `Marks sheet withheld: ${m[1].replace(/\s+/g, ' ').trim()} is missing. Contact the board.`;
+    else if (/^unfair/i.test(m[0])) reason = 'The board will declare this result later, after deciding the case. Contact the board.';
+    else reason = 'This result is withheld by the board. Contact the board.';
+  }
+  return reason;
+}
+
 // Searches a gazette's text for a roll number; returns a normalized result
 function searchGazette({ text, board, exam, rollNo, gazetteName }) {
   // ROLLNO(MARKS), ROLLNO(MARKS+ GRACE), ROLLNO(MARKS^ N)
-  const re = new RegExp(rollNo + '\\s*\\(\\s*(\\d+)\\s*(?:([+^])\\s*(\\d+))?\\s*\\)');
+  // (a longer roll number that merely ends in these digits is someone else)
+  const re = new RegExp('(?<!\\d)' + rollNo + '\\s*\\(\\s*(\\d+)(?:\\s*/\\s*(\\d+))?\\s*(?:([+^])\\s*(\\d+))?\\s*\\)');
+  // capture groups: marks, "out of" (only some special cases), +/^, extra marks
   const m = re.exec(text);
+
+  const held = heldReason(text, rollNo);
 
   // "Papers-cleared" gazettes (BIEK Part-I / Class XI, and some annual gazettes):
   // candidates are grouped under "6 Papers" / "5 Papers" / … / "1 Paper" headers, where
@@ -73,9 +105,9 @@ function searchGazette({ text, board, exam, rollNo, gazetteName }) {
 
   if (m && papersFormat) {
     const base = parseInt(m[1], 10);
-    const extra = m[3] ? parseInt(m[3], 10) : 0;
-    const total = m[2] === '+' ? base + extra : base;
-    const marksLabel = m[2] === '+' ? `${base} + ${extra} (grace) = ${total}` : String(total);
+    const extra = m[4] ? parseInt(m[4], 10) : 0;
+    const total = m[3] === '+' ? base + extra : base;
+    const marksLabel = m[3] === '+' ? `${base} + ${extra} (grace) = ${total}` : String(total);
 
     const maxPapers = Math.max(...paperHeaders.map((h) => h.n));
     let cleared = maxPapers; // nearest "N Papers" header before this roll = papers cleared
@@ -113,19 +145,20 @@ function searchGazette({ text, board, exam, rollNo, gazetteName }) {
 
   if (m) {
     const base = parseInt(m[1], 10);
-    const extra = m[3] ? parseInt(m[3], 10) : 0;
-    const total = m[2] === '+' ? base + extra : base;
-    const marksLabel = m[2] === '+' ? `${base} + ${extra} (grace) = ${total}` : String(base);
+    const extra = m[4] ? parseInt(m[4], 10) : 0;
+    const total = m[3] === '+' ? base + extra : base;
+    const marksLabel = m[3] === '+' ? `${base} + ${extra} (grace) = ${total}` : m[2] ? `${base} out of ${m[2]}` : String(base);
     return {
       status: 'found',
       board,
       exam,
       rollNo,
-      student: { rollNo, obtainedMarks: String(total), status: 'PASS (listed in gazette)' },
+      student: { rollNo, obtainedMarks: String(total), ...(m[2] ? { totalMarks: m[2] } : {}), status: 'PASS (listed in gazette)' },
       fields: {
         'Roll No': rollNo,
         Marks: marksLabel,
         Result: 'PASS — listed in gazette',
+        ...(held ? { Note: held } : {}),
         Gazette: gazetteName,
       },
       tables: [],
@@ -137,13 +170,14 @@ function searchGazette({ text, board, exam, rollNo, gazetteName }) {
   if (new RegExp('\\b' + rollNo + '\\b').test(text)) {
     return {
       status: 'found',
+      mentionOnly: true,
       board,
       exam,
       rollNo,
       student: { rollNo, status: 'Mentioned in gazette without marks (possibly withheld/UFM)' },
       fields: {
         'Roll No': rollNo,
-        Note: 'Mentioned in gazette but no marks listed — contact the board',
+        Note: held || 'Mentioned in gazette but no marks listed — contact the board',
         Gazette: gazetteName,
       },
       tables: [],
@@ -223,4 +257,25 @@ function prettyName(relPath) {
 const idFor = (relPath) => Buffer.from(relPath).toString('base64url');
 const pathFor = (id) => Buffer.from(id, 'base64url').toString();
 
-module.exports = { getPdfText, searchGazette, prettyName, idFor, pathFor };
+// Students rarely know which gazette holds their number, so every stored one is
+// searched. The same number can belong to different exams, so all hits return.
+function searchAll({ board, rollNo, list, textOf }) {
+  const hits = [];
+  const mentions = [];
+  for (const g of list) {
+    const text = textOf(g.id);
+    if (!text) continue;
+    const r = searchGazette({ text, board, exam: g.id, rollNo, gazetteName: g.label });
+    if (r.status === 'found') (r.mentionOnly ? mentions : hits).push(r);
+  }
+  const found = hits.length ? hits : mentions;
+  if (!found.length) {
+    return {
+      status: 'notfound', board, exam: 'auto', rollNo,
+      note: `Searched all ${list.length} result gazettes of this board. Gazettes mostly list candidates who passed, so a missing number can mean the candidate did not pass, or the result is not announced yet.`,
+    };
+  }
+  return { ...found[0], more: found.slice(1) };
+}
+
+module.exports = { parsePdf, normalizeGazette, searchAll, getPdfText, searchGazette, prettyName, idFor, pathFor };

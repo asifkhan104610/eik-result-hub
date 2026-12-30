@@ -58,6 +58,12 @@ async function getForms() {
       });
     forms.push({ module: m[1].toLowerCase(), action, hidden });
   });
+  // between results the board takes its search form down and says so in Urdu
+  if (!forms.length && /رزلٹ[\s\S]{0,60}دستیاب نہیں/.test(html)) {
+    const e = new Error('BISE Mardan has taken its online results offline for now. The board opens them again when a result is announced.');
+    e.offline = true;
+    throw e;
+  }
   if (!forms.length) throw new Error('Could not find Mardan board result forms (the site may have changed)');
   formCache = { at: Date.now(), forms };
   return forms;
@@ -113,4 +119,15 @@ async function lookup({ exam, rollNo }) {
   };
 }
 
-module.exports = { exams, getExams, lookup };
+// false while the board has its result form switched off
+async function isOpen() {
+  try {
+    await getForms();
+    return true;
+  } catch (e) {
+    if (e.offline) return false;
+    throw e;
+  }
+}
+
+module.exports = { exams, getExams, lookup, isOpen };

@@ -3,7 +3,8 @@
 // and search the text for the roll number.
 const cheerio = require('cheerio');
 const { fetchHtml } = require('./utils');
-const { getPdfText, searchGazette, prettyName, idFor, pathFor } = require('./gazette');
+const store = require('../gazetteStore');
+const { getPdfText, searchGazette, searchAll, prettyName, idFor, pathFor } = require('./gazette');
 
 const BASE = 'https://biek.edu.pk/';
 const LIST_PAGE = BASE + 'results.asp';
@@ -34,7 +35,7 @@ function parseLinkText(raw) {
   return { label, announced };
 }
 
-async function getExams() {
+async function getLiveExams() {
   if (listCache.list && Date.now() - listCache.at < 10 * 60 * 1000) return listCache.list;
   const html = await fetchHtml(LIST_PAGE);
   const $ = cheerio.load(html);
@@ -62,11 +63,13 @@ async function getExams() {
 
     const { label, announced } = parseLinkText(linkText);
     const year = (href.match(/(?:^|\/)result[-_]?((?:19|20)\d{2})\//i) || [])[1];
-    const name = label || prettyName(href);
+    let name = label || prettyName(href);
+    // the board leaves the exam type out of its supplementary links
+    if (/\/suppl/i.test(href) && !/suppl/i.test(name)) name += ' (Supplementary)';
     list.push({
       id: idFor(href),
       // the board's own wording, plus the exam year when the label lacks one
-      label: year && !name.includes(year) ? `${name} ${year}` : name,
+      label: (year && !name.includes(year) ? `${name} ${year}` : name).replace(/ {2,}/g, ' '),
       announced,
       exam: heading || null,
     });
@@ -84,13 +87,21 @@ async function lookup({ exam, rollNo }) {
   if (!/^\d{4,8}$/.test(rollNo)) {
     return { status: 'notfound', board: 'biek', exam, rollNo };
   }
+  if (exam === 'auto') return searchAll({ board: 'biek', rollNo, list: await getExams(), textOf: (id) => store.text('biek', id) });
   const relPath = pathFor(exam);
   const gazettes = await getExams().catch(() => null);
   const gz = gazettes && gazettes.find((g) => g.id === exam);
   const gazetteName = gz ? gz.label : prettyName(relPath);
 
-  const text = await getPdfText(new URL(relPath, BASE).href);
+  const text = store.text('biek', exam) || await getPdfText(new URL(relPath, BASE).href);
   return searchGazette({ text, board: 'biek', exam, rollNo, gazetteName });
 }
 
-module.exports = { exams, getExams, lookup };
+// The stored copy answers at once; the live page is only needed without one.
+async function getExams() {
+  const stored = store.exams('biek');
+  return stored.length ? stored : getLiveExams();
+}
+
+const autoSearch = true;
+module.exports = { exams, getExams, getLiveExams, lookup, autoSearch };

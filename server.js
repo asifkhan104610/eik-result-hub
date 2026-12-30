@@ -3,6 +3,7 @@ const path = require('path');
 const { BOARDS } = require('./src/boards');
 const adapters = require('./src/adapters');
 const captchaSessions = require('./src/captchaSessions');
+const status = require('./src/boardStatus');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -10,35 +11,11 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Board directory (frontend dropdown isi se banta hai)
-app.get('/api/boards', async (req, res) => {
-  const out = await Promise.all(
-    BOARDS.map(async (b) => {
-      const adapter = adapters[b.id];
-      let exams = adapter ? adapter.exams : [];
-      // Some boards (e.g. BIEK) publish their exam/gazette list on the live site
-      if (adapter && adapter.getExams) {
-        try {
-          exams = await adapter.getExams();
-        } catch {
-          exams = adapter.exams || [];
-        }
-      }
-      return {
-        id: b.id,
-        name: b.name,
-        province: b.province,
-        website: b.website,
-        resultUrl: b.resultUrl,
-        supported: Boolean(adapter),
-        needsCaptcha: Boolean(adapter && adapter.needsCaptcha),
-        exams,
-        note: b.note || null,
-      };
-    })
-  );
-  res.json(out);
-});
+// Board directory (frontend dropdown isi se banta hai) — always from memory
+app.get('/api/boards', (req, res) => res.json(status.boards()));
+
+// Read once a day by .github/workflows/health.yml, which e-mails when a board breaks
+app.get('/api/health', (req, res) => res.json(status.health()));
 
 // Captcha relay: fetches the board's captcha image and opens a session
 app.get('/api/captcha', async (req, res) => {
@@ -88,11 +65,14 @@ app.get('/api/result', async (req, res) => {
   } catch (err) {
     res.status(502).json({
       status: 'error',
-      message: 'Could not fetch the result from the board website: ' + err.message,
+      // technical detail helps nobody on result day; it stays in the server log
+      message: err.offline ? err.message : "The board's own website is not answering right now. This is common on result day. Please try again in a few minutes, or use the options below.",
     });
+    console.error(`${board}: ${err.message}`);
   }
 });
 
 app.listen(PORT, () => {
+  status.start();
   console.log(`EIK Result Hub running at: http://localhost:${PORT}`);
 });

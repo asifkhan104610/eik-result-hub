@@ -1,90 +1,62 @@
-// BISE Sahiwal — result.bisesahiwal.edu.pk
-// The form posts to a per-exam PHP page (index9A26Process.php = 9th Annual
-// 2026); the exam page is discovered from the live form rather than hardcoded.
-// Its "captcha" is generated and checked in the browser, so the server accepts
-// the roll number on its own. Out-of-range roll numbers make the board's own
-// script error, which is reported as "not found" rather than a failure.
+// BISE Sahiwal — bisesahiwal.edu.pk/allresult/ (class + year + session form)
+const { openPage, submit, formFields, notFound, cached } = require('./common');
 const cheerio = require('cheerio');
-const { UA, retry, fetchHtml, cleanHtml, extractTables, splitTables, extractPairs, htmlToText, pickStudentFields } = require('./utils');
+const { htmlToText, cleanHtml } = require('./utils');
 
-const BASE = 'https://result.bisesahiwal.edu.pk/';
-
+const PAGE = 'https://bisesahiwal.edu.pk/allresult/';
 const exams = []; // dynamic
 
-let examCache = { at: 0, list: null, action: null };
+const NAMES = { 1: '9th Class (SSC-I)', 2: '10th Class (SSC-II)', 3: '11th Class (HSSC-I)', 4: '12th Class (HSSC-II)' };
 
-// index9A26Process.php -> 9th class, Annual, 2026
-function describeAction(action) {
-  const m = action.match(/index(\d{1,2})([AS])(\d{2})/i);
-  if (!m) return action.replace(/Process\.php$/i, '');
-  const cls = { 9: 'Matric (SSC) Part-I — 9th Class', 10: 'Matric (SSC) Part-II — 10th Class', 11: 'Inter (HSSC) Part-I — 11th Class', 12: 'Inter (HSSC) Part-II — 12th Class' }[Number(m[1])] || `Class ${m[1]}`;
-  const session = m[2].toUpperCase() === 'A' ? 'Annual' : 'Supplementary';
-  return `${cls} — ${session} 20${m[3]}`;
-}
-
-async function loadConfig() {
-  if (examCache.action && Date.now() - examCache.at < 10 * 60 * 1000) return examCache;
-  const html = await fetchHtml(BASE);
-  const $ = cheerio.load(html);
-  const action = $('form[action*="Process.php" i]').attr('action');
-  if (!action) throw new Error('BISE Sahiwal result form not found (the site may have changed)');
-  examCache = { at: Date.now(), action, list: [{ id: action, label: describeAction(action) }] };
-  return examCache;
-}
-
-async function getExams() {
-  return (await loadConfig()).list;
-}
+const getExams = cached(async () => {
+  const { $ } = await openPage(PAGE);
+  const years = $('select[name=year] option').map((_, o) => $(o).attr('value')).get().filter((y) => /^20\d\d$/.test(y)).slice(0, 3);
+  if (!years.length) throw new Error('BISE Sahiwal result form not found (the site may have changed)');
+  const list = [];
+  for (const y of years) {
+    for (const [c, name] of Object.entries(NAMES)) list.push({ id: `${c}|${y}|1`, label: `${name} — First Annual ${y}` });
+    list.push({ id: `2|${y}|2`, label: `10th Class (SSC-II) — Second Annual ${y}` });
+    list.push({ id: `4|${y}|2`, label: `12th Class (HSSC-II) — Second Annual ${y}` });
+  }
+  return list;
+});
 
 async function lookup({ exam, rollNo }) {
-  const cfg = await loadConfig();
-  const action = exam || cfg.action;
+  const [cls, year, sess] = (exam || (await getExams())[0].id).split('|');
+  const page = await openPage(PAGE);
+  const body = { ...formFields(page.$, 'form[action="route.php"]'), class: cls, year, sess, rno: rollNo, commit: 'GET RESULT' };
+  const html = await (await submit(new URL('route.php', PAGE).href, { page, body })).text();
+  if (/STATUS\s+NOT\s+FOUND|valid Roll Number/i.test(htmlToText(html))) return notFound('bisesahiwal', exam, rollNo);
 
-  const res = await retry(() =>
-    fetch(new URL(action, BASE).href, {
-      method: 'POST',
-      headers: {
-        'User-Agent': UA,
-        'Content-Type': 'application/x-www-form-urlencoded',
-        Referer: BASE,
-      },
-      body: new URLSearchParams({ rno: rollNo, CaptchaInput: '0000', commit: 'Search' }).toString(),
-    })
-  );
-
-  // the board's page throws a 500 for roll numbers outside the exam's range
-  if (res.status >= 500) {
-    return { status: 'notfound', board: 'bisesahiwal', exam: action, rollNo };
+  // nested layout tables: only the innermost rows are data
+  const $ = cheerio.load(html);
+  const rows = $('tr').map((_, tr) => {
+    if ($(tr).find('table').length) return null;
+    return { cells: $(tr).children('td,th').map((_, c) => $(c).text().replace(/\s+/g, ' ').trim()).get() };
+  }).get();
+  const fields = { 'Roll No': rollNo };
+  const marks = [['Subject', 'Maximum', 'Part I', 'Part II', 'Practical', 'Total']];
+  for (const { cells } of rows) {
+    if (/^(Name|Father's Name|Institution\/District):$/.test(cells[0]) && cells[1]) fields[cells[0].slice(0, -1)] = cells[1];
+    const result = /^Result (\S.*)$/.exec(cells[0] || '');
+    if (result && !fields.Result) fields.Result = result[1];
+    if (/^\d{1,2}$/.test(cells[0]) && cells.length >= 7 && /[A-Z]{3}/.test(cells[1])) marks.push(cells.slice(1, 7));
+    if (cells[1] === 'Total' && /^\d+$/.test(cells[2])) {
+      const nums = cells.slice(2).filter((c) => /^\d+$/.test(c));
+      fields['Total Marks'] = nums[0];
+      if (nums.length > 1) fields['Obtained Marks'] = nums[nums.length - 1];
+      const g = cells.indexOf('GRADE');
+      if (g > 0 && cells[g + 1]) fields.Grade = cells[g + 1];
+    }
   }
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const html = await res.text();
-  if (!html.trim()) {
-    return { status: 'notfound', board: 'bisesahiwal', exam: action, rollNo };
-  }
-
-  const text = htmlToText(html);
-  if (/no record|not found|invalid roll/i.test(text)) {
-    return { status: 'notfound', board: 'bisesahiwal', exam: action, rollNo };
-  }
-
-  const allTables = extractTables(html);
-  const { dataTables } = splitTables(allTables);
-  const pairs = extractPairs(allTables, text, html);
-  const student = pickStudentFields(pairs);
-
-  if (!student.name) {
-    return { status: 'notfound', board: 'bisesahiwal', exam: action, rollNo };
-  }
-
+  if (!fields.Name) return notFound('bisesahiwal', exam, rollNo);
   return {
-    status: 'found',
-    board: 'bisesahiwal',
-    exam: action,
-    rollNo,
-    student,
-    fields: pairs,
-    tables: dataTables,
-    rawHtml: cleanHtml(html),
+    status: 'found', board: 'bisesahiwal', exam, rollNo,
+    student: {
+      rollNo, name: fields.Name, fatherName: fields["Father's Name"] || null, institute: fields['Institution/District'] || null,
+      obtainedMarks: fields['Obtained Marks'] || null, totalMarks: fields['Total Marks'] || null, grade: fields.Grade || null, status: fields.Result || null,
+    },
+    fields, tables: marks.length > 1 ? [marks] : [], rawHtml: cleanHtml(html),
   };
 }
 

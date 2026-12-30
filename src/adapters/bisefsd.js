@@ -1,12 +1,16 @@
 // BISE Faisalabad — ASP.NET result pages, no captcha.
 // MatricResults.aspx / InterResults.aspx: pick an exam session, POST the roll number.
 const cheerio = require('cheerio');
+const { openPage, submit, formFields, notFound } = require('./common');
 const { UA, cleanHtml, extractTables, splitTables } = require('./utils');
 
 const PAGES = {
   matric: { url: 'https://bisefsd.edu.pk/MatricResults.aspx', label: 'Matric' },
   inter: { url: 'https://bisefsd.edu.pk/InterResults.aspx', label: 'Inter' },
 };
+
+// the board's newest result is on a page of its own until the next one
+const NEWEST = 'https://result.bisefsd.edu.pk/';
 
 const exams = []; // dynamic
 
@@ -24,6 +28,13 @@ async function fetchPage(url) {
 async function getExams() {
   if (listCache.list && Date.now() - listCache.at < 10 * 60 * 1000) return listCache.list;
   const list = [];
+  try {
+    const { $ } = await openPage(NEWEST);
+    const m = $('#ContentPlaceHolder1_resultHeading').text().match(/Result\s+(.*?)\s*Examination\s+((?:19|20)\d{2})/i);
+    if (m) list.push({ id: 'newest', label: `${m[1].replace(/[()]/g, '')} ${m[2]}` });
+  } catch {
+    // the older sessions below still work
+  }
   for (const [level, page] of Object.entries(PAGES)) {
     try {
       const { html } = await fetchPage(page.url);
@@ -44,7 +55,31 @@ async function getExams() {
   return list;
 }
 
+async function lookupNewest({ exam, rollNo }) {
+  const page = await openPage(NEWEST);
+  const res = await submit(NEWEST, {
+    page,
+    body: {
+      ...formFields(page.$, '#form1'),
+      'ctl00$ContentPlaceHolder1$txtRollNo': rollNo,
+      'ctl00$ContentPlaceHolder1$btnResult': 'View Result',
+    },
+  });
+  const html = await res.text();
+  const $ = cheerio.load(html);
+  const name = $('#lblNameValue').text().trim();
+  if (!name) return notFound('bisefsd', exam, rollNo);
+  const marks = $('#lblNotification').text().trim();
+  const { dataTables } = splitTables(extractTables(html));
+  return {
+    status: 'found', board: 'bisefsd', exam, rollNo,
+    student: { rollNo, name, fatherName: $('#lblFatherValue').text().trim(), obtainedMarks: marks || null },
+    fields: {}, tables: dataTables, rawHtml: null,
+  };
+}
+
 async function lookup({ exam, rollNo }) {
+  if (exam === 'newest') return lookupNewest({ exam, rollNo });
   if (!exam || !exam.includes(':')) throw new Error('BISE Faisalabad requires selecting an exam session');
   const [level, examValue] = exam.split(':');
   const page = PAGES[level];

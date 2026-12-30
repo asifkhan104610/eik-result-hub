@@ -1,0 +1,228 @@
+{
+ "biek": [
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L1NFLnBkZg",
+   "label": "Science Pre-Engineering (Supplementary) 2026",
+   "announced": null,
+   "exam": "ANNUAL 2026 PART-I",
+   "uploaded": "2026-12-30",
+   "version": "Wed, 30 Dec 2026 10:57:42 GMT|211284",
+   "file": "biek-531cdb7d4153.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L1NNLnBkZg",
+   "label": "Science Pre-Medical (Supplementary) 2026",
+   "announced": null,
+   "exam": "ANNUAL 2026 PART-I",
+   "uploaded": "2026-12-30",
+   "version": "Wed, 30 Dec 2026 10:57:47 GMT|205625",
+   "file": "biek-a3112b1e5f62.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L1NHLnBkZg",
+   "label": "Science General (Supplementary) 2026",
+   "announced": null,
+   "exam": "ANNUAL 2026 PART-I",
+   "uploaded": "2026-12-30",
+   "version": "Wed, 30 Dec 2026 10:57:45 GMT|273521",
+   "file": "biek-ffeb630485e9.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L0NNUi5wZGY",
+   "label": "Commerce Regular (Supplementary) 2026",
+   "announced": null,
+   "exam": "ANNUAL 2026 PART-I",
+   "uploaded": "2026-12-30",
+   "version": "Wed, 30 Dec 2026 10:57:33 GMT|327633",
+   "file": "biek-bf715b288626.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L0NNUC5wZGY",
+   "label": "Commerce Private (Supplementary) 2026",
+   "announced": null,
+   "exam": "ANNUAL 2026 PART-I",
+   "uploaded": "2026-12-30",
+   "version": "Wed, 30 Dec 2026 10:57:29 GMT|25707",
+   "file": "biek-8f536029e89f.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L0hUUi5wZGY",
+   "label": "Humanities Regular (Supplementary) 2026",
+   "announced": null,
+   "exam": "ANNUAL 2026 PART-I",
+   "uploaded": "2026-12-30",
+   "version": "Wed, 30 Dec 2026 10:57:40 GMT|126295",
+   "file": "biek-4393ba1e998a.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L0hUUC5wZGY",
+   "label": "Humanities Private (Supplementary) 2026",
+   "announced": null,
+   "exam": "ANNUAL 2026 PART-I",
+   "uploaded": "2026-12-30",
+   "version": "Wed, 30 Dec 2026 10:57:38 GMT|45992",
+   "file": "biek-0606b91058b0.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvU3VwcGx5L0hFLnBkZg",
+   "label": "Home Economics (Supplementary) 2026",
+   "announced": null,
+   "exam": "ANNUAL 2026 PART-I",
+   "uploaded": "2026-12-30",
+   "version": "Wed, 30 Dec 2026 10:57:35 GMT|57484",
+   "file": "biek-53bae66c00f6.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9TRy5wZGY",
+   "label": "Science General Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Mon, 26 Oct 2026 10:58:12 GMT|3774760",
+   "file": "biek-5e930a3351cf.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9TTS5wZGY",
+   "label": "Science Pre-Medical Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Mon, 26 Oct 2026 10:58:16 GMT|3420745",
+   "file": "biek-01f43e7603ba.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9DTVIucGRm",
+   "label": "Commerce Regular Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Mon, 26 Oct 2026 10:58:01 GMT|3299574",
+   "file": "biek-5463bbd75f9d.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9DTVAucGRm",
+   "label": "Commerce Private Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Mon, 26 Oct 2026 10:57:58 GMT|109977",
+   "file": "biek-c69c7dbba938.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9IVFIucGRm",
+   "label": "Humanities Regular Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Mon, 26 Oct 2026 10:58:08 GMT|1715837",
+   "file": "biek-05275c6e0272.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9IVFAucGRm",
+   "label": "Humanities Private Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Mon, 26 Oct 2026 10:58:05 GMT|148280",
+   "file": "biek-95f5d67b6c70.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9IRS5wZGY",
+   "label": "Home Economics Part-I 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Mon, 26 Oct 2026 10:58:03 GMT|66230",
+   "file": "biek-d55e98f9d435.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9TUEVDSUFMLnBkZg",
+   "label": "Special Candidates, Humanities Regular Group 2026",
+   "announced": "2026-10-26",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Mon, 26 Oct 2026 10:58:18 GMT|578450",
+   "file": "biek-02eeee1331e2.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BBUlQtSS9SRVNVTFQtR0FaRVRURS1IU0MlMjBQQVJUJTIwLSUyMEklMjAtJTIwUFJFLUVOR0lORUVSSU5HLUFOTlVBTC0yMDI2LnBkZg",
+   "label": "Science Pre-Engineering Part-I 2026",
+   "announced": "2026-10-02",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Fri, 02 Oct 2026 09:11:44 GMT|2449424",
+   "file": "biek-4d02c12754bf.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvQ00tUkVHVUxBUi5wZGY",
+   "label": "Commerce Regular Part-II 2026",
+   "announced": "2026-09-14",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Mon, 14 Sep 2026 10:53:11 GMT|3874312",
+   "file": "biek-c953d4cd5197.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvQ00tUFJJVkFURS5wZGY",
+   "label": "Commerce Private Part-II 2026",
+   "announced": "2026-09-14",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Mon, 14 Sep 2026 10:53:25 GMT|2281845",
+   "file": "biek-3263592d77ee.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvSFNDLVJFU1VMVC1HQVpFVFRFLVNDSUVOQ0UlMjBHRU5FUkFMLVBBUlQtSUktQU5OVUFMLTIwMjYtQ09NUExFVEUucGRm",
+   "label": "Science General Part-II 2026",
+   "announced": "2026-08-27",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Thu, 27 Aug 2026 04:47:46 GMT|3610504",
+   "file": "biek-83bd833ad14a.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvSFNDJTIwUEFSVC1JSS1SRVNVTFQtR0FaRVRURS1QUkUtRU5HSU5FRVJJTkctQU5OVUFMLTIwMjYtQ09NUExFVEUucGRm",
+   "label": "Science Pre-Engineering Part-II 2026",
+   "announced": "2026-08-17",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Mon, 17 Aug 2026 10:59:37 GMT|3997211",
+   "file": "biek-e807081c046d.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvSHVtYW5pdGllcyUyMFJlZ3VsYXIlMjBQYXJ0LUlJJTIwMjAyNi5wZGY",
+   "label": "Humanities Regular Part-II 2026",
+   "announced": "2026-08-07",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Fri, 07 Aug 2026 08:51:50 GMT|3817256",
+   "file": "biek-ab6661a78703.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvU0NJRU5DRSUyMFBSRS1NRURJQ0FMLnBkZg",
+   "label": "Science Pre-Medical Part-II 2026",
+   "announced": "2026-07-31",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Fri, 31 Jul 2026 11:02:42 GMT|6980757",
+   "file": "biek-298708ecfead.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvSHVtYW5pdGllcyUyMFByaXZhdGUucGRm",
+   "label": "Humanities Private Part-II 2026",
+   "announced": "2026-07-31",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Fri, 31 Jul 2026 11:03:03 GMT|2316719",
+   "file": "biek-cb89ab3521e0.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvR2F6emV0dGUlMjAyMDI2JTIwSEUucGRm",
+   "label": "Home Economics Part-II 2026",
+   "announced": "2026-07-31",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Fri, 31 Jul 2026 11:03:49 GMT|45701",
+   "file": "biek-abb4678aab88.txt"
+  },
+  {
+   "id": "UmVzdWx0LTIwMjYvQW5udWFsL1BhcnQtSUkvc3BlY2lhbCUyMGdhenpldHRlJTIwMjAyNi5wZGY",
+   "label": "Special Candidates ( Humanities Regular) Part-II 2026",
+   "announced": "2026-07-31",
+   "exam": "ANNUAL 2026 PART-I",
+   "version": "Fri, 31 Jul 2026 11:03:23 GMT|59066",
+   "file": "biek-eb042ee015a2.txt"
+  }
+ ],
+ "bsek": [
+  {
+   "id": "L3BkZi9nZW5lcmFsX2dhemV0dGVfMjAyNi5wZGY",
+   "label": "General Group Result 2026",
+   "version": "Mon, 30 Nov 2026 05:43:57 GMT|9690323",
+   "file": "bsek-8d8e218c97bd.txt"
+  }
+ ]
+}

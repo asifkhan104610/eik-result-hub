@@ -244,7 +244,7 @@ function pickStudentFields(pairs) {
     group: find(null, 'group', 'subjects'),
     institute: find(null, 'institution', 'school', 'college', 'institute'),
     totalMarks: find(numeric, 'total marks', 'maximum marks', 'max marks'),
-    obtainedMarks: find(numeric, 'marks obtained', 'obtained marks', 'total obtained', 'marks'),
+    obtainedMarks: find(numeric, 'marks obtained', 'obtained marks', 'total obtained', 'marks obt', 'marks'),
     grade: find(null, 'grade'),
     status: find(null, 'result', 'status', 'remarks'),
   };

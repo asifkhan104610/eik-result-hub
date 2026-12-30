@@ -9,7 +9,9 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node scripts/check-boards.js"
+    "check": "node scripts/check-boards.js",
+    "test": "node scripts/test.js",
+    "gazettes": "node scripts/build-gazettes.js"
   },
   "dependencies": {
     "cheerio": "^1.0.0",

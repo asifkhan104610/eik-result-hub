@@ -4,7 +4,7 @@
 const cheerio = require('cheerio');
 const { UA, cleanHtml, extractTables, splitTables, extractPairs, htmlToText, pickStudentFields } = require('./utils');
 
-const BASE = 'http://result.biselahore.com/';
+const BASE = 'https://result.biselahore.com/';
 
 const needsCaptcha = true;
 const exams = []; // dynamic

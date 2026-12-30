@@ -10,6 +10,7 @@ const BOARDS = [
     province: 'Federal',
     website: 'https://www.fbise.edu.pk/',
     resultUrl: 'https://result.fbise.edu.pk/',
+    sms: 'Type FB (space) your roll number and send it to 5050',
   },
 
   // ---------- Khyber Pakhtunkhwa ----------
@@ -39,8 +40,8 @@ const BOARDS = [
     id: 'biseswat',
     name: 'BISE Swat',
     province: 'Khyber Pakhtunkhwa',
-    website: 'https://www.biseswat.edu.pk/',
-    resultUrl: 'https://www.biseswat.edu.pk/results.html',
+    website: 'https://bisess.edu.pk/',
+    resultUrl: 'https://bisess.edu.pk/site/home/results-section',
   },
   {
     id: 'biseat',
@@ -53,8 +54,9 @@ const BOARDS = [
     id: 'bisebannu',
     name: 'BISE Bannu',
     province: 'Khyber Pakhtunkhwa',
-    website: 'https://www.bisebannu.edu.pk/',
-    resultUrl: 'https://www.bisebannu.edu.pk/',
+    website: 'https://biseb.edu.pk/',
+    resultUrl: 'https://biseb.edu.pk/results.php',
+    note: 'This board shows a captcha — type the code from the image below.',
   },
   {
     id: 'bisedik',
@@ -68,7 +70,7 @@ const BOARDS = [
     name: 'BISE Malakand',
     province: 'Khyber Pakhtunkhwa',
     website: 'https://bisemalakand.edu.pk/',
-    resultUrl: 'https://bisemalakand.edu.pk/result',
+    resultUrl: 'https://bisemalakand.edu.pk/results/latest-annual',
   },
 
   // ---------- Punjab ----------
@@ -77,15 +79,17 @@ const BOARDS = [
     name: 'BISE Lahore',
     province: 'Punjab',
     website: 'https://www.biselahore.com/',
-    resultUrl: 'http://result.biselahore.com/',
+    resultUrl: 'https://result.biselahore.com/',
     note: 'This board shows a captcha — type the code from the image below.',
+    sms: 'Send your roll number to 800291',
   },
   {
     id: 'biserwp',
     name: 'BISE Rawalpindi',
     province: 'Punjab',
     website: 'https://www.biserawalpindi.edu.pk/',
-    resultUrl: 'https://biserwp.edu.pk/',
+    resultUrl: 'https://results.biserawalpindi.edu.pk/',
+    sms: 'Send your roll number to 800296',
   },
   {
     id: 'bisegrw',
@@ -93,27 +97,32 @@ const BOARDS = [
     province: 'Punjab',
     website: 'https://www.bisegrw.edu.pk/',
     resultUrl: 'https://result.bisegrw.edu.pk/',
+    sms: 'Send your roll number to 800299',
   },
   {
     id: 'bisefsd',
     name: 'BISE Faisalabad',
     province: 'Punjab',
     website: 'https://bisefsd.edu.pk/',
-    resultUrl: 'https://bisefsd.edu.pk/MatricResults.aspx',
+    resultUrl: 'https://result.bisefsd.edu.pk/',
+    sms: 'Send your roll number to 800240',
   },
   {
     id: 'bisemultan',
     name: 'BISE Multan',
     province: 'Punjab',
     website: 'https://www.bisemultan.edu.pk/',
-    resultUrl: 'https://web.bisemultan.edu.pk/results-10/',
+    resultUrl: 'https://results.bisemultan.edu.pk/archive',
+    sms: 'Send your roll number to 800293',
   },
   {
     id: 'bisesargodha',
     name: 'BISE Sargodha',
     province: 'Punjab',
     website: 'https://www.bisesargodha.edu.pk/',
-    resultUrl: 'https://www.bisesargodha.edu.pk/',
+    resultUrl: 'https://results.bisesargodha.edu.pk/',
+    sms: 'Send your roll number to 800290',
+    note: 'This board asks for the B-Form number as well, so check it on their own page only.',
   },
   {
     id: 'bisebwp',
@@ -121,6 +130,7 @@ const BOARDS = [
     province: 'Punjab',
     website: 'https://www.bisebwp.edu.pk/',
     resultUrl: 'https://www.bisebwp.edu.pk/',
+    sms: 'Send your roll number to 800298',
   },
   {
     id: 'bisedgkhan',
@@ -128,13 +138,15 @@ const BOARDS = [
     province: 'Punjab',
     website: 'https://bisedgkhan.edu.pk/',
     resultUrl: 'https://bisedgkhan.edu.pk/',
+    sms: 'Send your roll number to 800295',
   },
   {
     id: 'bisesahiwal',
     name: 'BISE Sahiwal',
     province: 'Punjab',
     website: 'https://www.bisesahiwal.edu.pk/',
-    resultUrl: 'https://result.bisesahiwal.edu.pk/',
+    resultUrl: 'https://bisesahiwal.edu.pk/allresult/',
+    sms: 'Send your roll number to 800292',
   },
 
   // ---------- Sindh ----------
@@ -156,24 +168,25 @@ const BOARDS = [
     id: 'bisehyd',
     name: 'BISE Hyderabad',
     province: 'Sindh',
-    website: 'https://www.bisehyd.edu.pk/',
-    resultUrl: 'https://www.bisehyd.edu.pk/',
+    website: 'http://biseh.edu.pk/',
+    resultUrl: 'http://biseh.edu.pk/result.php',
   },
   {
     id: 'bisesukkur',
     name: 'BISE Sukkur',
     province: 'Sindh',
-    website: 'https://www.bisesuk.edu.pk/',
-    resultUrl: 'https://www.bisesuk.edu.pk/',
+    website: 'https://bisesuksindh.edu.pk/',
+    resultUrl: 'https://bisesuksindh.edu.pk/',
   },
   {
     id: 'biselarkana',
     name: 'BISE Larkana',
     province: 'Sindh',
     website: 'https://www.biselrk.edu.pk/',
-    resultUrl: 'https://www.biselrk.edu.pk/',
+    resultUrl: 'https://results.biselrk.edu.pk/',
   },
   {
+    // Never link bisemirpurkhas.com: that domain now belongs to a gambling site.
     id: 'bisemirpurkhas',
     name: 'BISE Mirpurkhas',
     province: 'Sindh',
@@ -187,7 +200,7 @@ const BOARDS = [
     name: 'BBISE Quetta',
     province: 'Balochistan',
     website: 'https://www.bbiseqta.edu.pk/',
-    resultUrl: 'https://www.bbiseqta.edu.pk/',
+    resultUrl: 'https://bbise.edu.pk/Result',
   },
 
   // ---------- AJK / GB ----------
@@ -196,7 +209,7 @@ const BOARDS = [
     name: 'BISE AJK (Mirpur)',
     province: 'Azad Jammu & Kashmir',
     website: 'https://www.ajkbise.net/',
-    resultUrl: 'https://www.ajkbise.net/',
+    resultUrl: 'https://ajkbise.net/results.php',
   },
   {
     id: 'kiugb',
