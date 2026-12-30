@@ -19,4 +19,8 @@ jobs:
       - name: Push to the Space
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: git push --force "https://asifkhan104610:${HF_TOKEN}@huggingface.co/spaces/asifkhan104610/eik-result-hub" HEAD:main
+        run: |
+          if [ -z "$HF_TOKEN" ]; then echo "::error::The HF_TOKEN secret is missing"; exit 1; fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/api/whoami-v2)
+          if [ "$code" != 200 ]; then echo "::error::Hugging Face rejected HF_TOKEN (HTTP $code)"; exit 1; fi
+          git push --force "https://asifkhan104610:${HF_TOKEN}@huggingface.co/spaces/asifkhan104610/eik-result-hub" HEAD:main

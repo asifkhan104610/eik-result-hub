@@ -9,10 +9,10 @@ const EXPLORE_LINKS = [
 
 // Upcoming results (edit freely — shown in the "Upcoming Results" section)
 const UPCOMING_RESULTS = [
-  { icon: '📗', board: 'FBISE', exam: 'Inter (HSSC) 2nd Annual 2026' },
-  { icon: '📘', board: 'Punjab Boards', exam: 'Inter (HSSC) 2nd Annual 2026' },
-  { icon: '📙', board: 'KP Boards', exam: 'Inter (HSSC) Annual-II 2026' },
-  { icon: '📒', board: 'All Boards', exam: 'Matric (SSC) Annual 2027' },
+  { board: 'FBISE', exam: 'Inter (HSSC) 2nd Annual 2026' },
+  { board: 'Punjab Boards', exam: 'Inter (HSSC) 2nd Annual 2026' },
+  { board: 'KP Boards', exam: 'Inter (HSSC) Annual-II 2026' },
+  { board: 'All Boards', exam: 'Matric (SSC) Annual 2027' },
 ];
 
 // Your WordPress site — the "Result News & Announcements" section shows the
@@ -125,9 +125,6 @@ function renderLatestResults() {
     card.type = 'button';
     card.className = 'mini-card';
     card.setAttribute('aria-label', `Check ${b.name} — ${exam.label}`);
-    const emoji = document.createElement('span');
-    emoji.className = 'mc-emoji';
-    emoji.textContent = '🏛️';
     const body = document.createElement('div');
     body.className = 'mc-body';
     body.innerHTML = '<div class="mc-board"></div><div class="mc-exam"></div>';
@@ -143,7 +140,7 @@ function renderLatestResults() {
     const go = document.createElement('span');
     go.className = 'mc-go';
     go.textContent = '→';
-    card.append(emoji, body, go);
+    card.append(body, go);
     card.addEventListener('click', () => {
       $('board').value = b.id;
       onBoardChange();
@@ -162,16 +159,13 @@ function renderUpcoming() {
     const card = document.createElement('div');
     card.className = 'mini-card';
     card.style.cursor = 'default';
-    const emoji = document.createElement('span');
-    emoji.className = 'mc-emoji';
-    emoji.textContent = u.icon;
     const body = document.createElement('div');
     body.className = 'mc-body';
     body.innerHTML = '<div class="mc-board"></div><div class="mc-exam"></div><div class="mc-date"></div>';
     body.children[0].textContent = u.board;
     body.children[1].textContent = u.exam;
-    body.children[2].textContent = 'Coming Soon 🔜';
-    card.append(emoji, body);
+    body.children[2].textContent = 'Coming soon';
+    card.append(body);
     grid.appendChild(card);
   }
 }
@@ -195,9 +189,6 @@ async function renderNews() {
       a.href = p.link;
       a.target = '_top';
       a.rel = 'noopener';
-      const emoji = document.createElement('span');
-      emoji.className = 'mc-emoji';
-      emoji.textContent = '📰';
       const body = document.createElement('div');
       body.className = 'mc-body';
       body.innerHTML = '<div class="mc-board"></div><div class="mc-date"></div>';
@@ -213,7 +204,7 @@ async function renderNews() {
       const go = document.createElement('span');
       go.className = 'mc-go';
       go.textContent = '→';
-      a.append(emoji, body, go);
+      a.append(body, go);
       grid.appendChild(a);
     }
     $('newsSection').hidden = false;
@@ -238,7 +229,7 @@ function onBoardChange() {
     if (b.autoSearch) {
       const opt = document.createElement('option');
       opt.value = 'auto';
-      opt.textContent = '🔍 Search all groups and exams (recommended)';
+      opt.textContent = 'All groups and exams';
       examSel.appendChild(opt);
     }
     for (const e of b.exams) {
@@ -341,10 +332,13 @@ $('checkBtn').addEventListener('click', async () => {
     if (r.more && r.more.length) {
       const p = document.createElement('p');
       p.className = 'note';
-      p.textContent = `This roll number appears in ${r.more.length + 1} results. Check the Gazette line and pick the one for your exam.`;
+      p.textContent = `This roll number appears in ${r.more.length + 1} results. Pick the one that names your exam.`;
       $('singleResult').prepend(p);
-      for (const m of r.more) $('singleResult').insertBefore(renderResult(m, true), null);
+      for (const m of r.more) $('singleResult').appendChild(renderResult(m, true));
+      const next = $('singleResult').querySelector('.explore');
+      if (next) $('singleResult').appendChild(next);
     }
+    $('singleResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     if (r.status === 'badcaptcha') loadCaptcha();
   } catch (e) {
     $('singleResult').appendChild(renderResult({ status: 'error', rollNo, message: e.message }));
@@ -354,6 +348,50 @@ $('checkBtn').addEventListener('click', async () => {
   }
 });
 $('rollNo').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('checkBtn').click(); });
+
+// Pass, fail or held, read from the board's own wording
+function verdict(r) {
+  const f = r.fields || {};
+  const st = r.student || {};
+  const text = [f.Result, f.STATUS, st.status].filter(Boolean).join(' ');
+  if (/withheld|without marks/i.test(text) || (r.mentionOnly)) return { cls: 'held', text: 'RESULT HELD' };
+  if (/not promoted/i.test(text)) return { cls: 'fail', text: 'NOT PROMOTED' };
+  if (/\bfail/i.test(text)) return { cls: 'fail', text: 'FAIL' };
+  if (/\bpass/i.test(text)) return { cls: 'pass', text: 'PASS' };
+  return null;
+}
+
+// The three things a student looks for first: name, verdict and marks
+function renderSummary(r) {
+  const st = r.student || {};
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
+  const box = el('div', 'summary');
+  const who = el('div', 'who');
+  who.appendChild(el('div', 'who-roll', `Roll No ${r.rollNo}`));
+  who.appendChild(el('div', 'who-name', st.name || (r.fields && r.fields.Gazette) || 'Result found'));
+  if (st.fatherName) who.appendChild(el('div', 'who-sub', `Father: ${st.fatherName}`));
+  box.appendChild(who);
+
+  const score = el('div', 'score');
+  const got = parseInt(st.obtainedMarks, 10);
+  const total = parseInt(st.totalMarks, 10);
+  if (got) {
+    const m = el('div', 'marks', String(got));
+    if (total >= got) m.appendChild(el('span', 'of', ` / ${total}`));
+    score.appendChild(m);
+    if (total >= got) score.appendChild(el('div', 'pct', `${((got / total) * 100).toFixed(1)}%${st.grade ? ` · Grade ${st.grade}` : ''}`));
+    else score.appendChild(el('div', 'pct', 'marks'));
+  }
+  const v = verdict(r);
+  if (v) score.appendChild(el('div', `verdict ${v.cls}`, v.text));
+  box.appendChild(score);
+  return box;
+}
 
 function renderResult(r, extra) {
   const wrap = document.createElement('div');
@@ -366,7 +404,7 @@ function renderResult(r, extra) {
     r.status === 'notfound' ? `Roll No ${r.rollNo} — no record found` :
     r.status === 'badcaptcha' ? `Captcha problem: ${r.message || 'please retry with the new image'}` :
     `Roll No ${r.rollNo} — could not check right now`;
-  wrap.appendChild(head);
+  wrap.appendChild(r.status === 'found' ? renderSummary(r) : head);
 
   // "Not found" is usually the right answer for the wrong exam session, so
   // explain what this board is actually serving and link to its own page.
@@ -434,20 +472,29 @@ function renderResult(r, extra) {
       if (r.student && r.student[key]) kvData[label] = r.student[key];
     }
   }
+  // whatever the summary already says is not repeated below it
+  const st = r.student || {};
+  const same = (v) => String(v).toLowerCase().replace(/\s+/g, ' ').trim();
+  const above = [r.rollNo, st.name, st.fatherName, st.obtainedMarks, st.totalMarks, st.grade, 'pass', st.name ? null : (r.fields || {}).Gazette]
+    .filter(Boolean).map(same);
   let shown = 0;
   for (const [label, v] of Object.entries(kvData)) {
     if (!v) continue;
+    shown++;
+    if (above.includes(same(v))) continue;
     kv.insertAdjacentHTML('beforeend', `<div class="k"></div><div class="v"></div>`);
     kv.children[kv.children.length - 2].textContent = label;
     kv.lastElementChild.textContent = v;
-    shown++;
   }
-  if (shown) body.appendChild(kv);
+  if (kv.children.length) body.appendChild(kv);
 
   // data tables (pure label/value tables are already shown in the grid above)
   for (const rows of r.tables || []) {
     if (rows.length < 2) continue;
     if (shown && rows.every((cells) => cells.length <= 2)) continue;
+    // a details table (its first column repeats the labels above) is not marks
+    const labels = Object.keys(kvData).map((k) => same(k).slice(0, 8));
+    if (rows.every((cells) => labels.includes(same(cells[0]).replace(/:$/, '').slice(0, 8)))) continue;
     const table = document.createElement('table');
     table.className = 'res';
     rows.forEach((cells, i) => {
@@ -460,6 +507,15 @@ function renderResult(r, extra) {
       table.appendChild(tr);
     });
     body.appendChild(table);
+  }
+
+  if (!extra) {
+    const print = document.createElement('button');
+    print.type = 'button';
+    print.className = 'print-btn';
+    print.textContent = 'Print or save as PDF';
+    print.addEventListener('click', () => window.print());
+    body.appendChild(print);
   }
 
   // board ka asli result card (sandboxed)
@@ -481,7 +537,7 @@ function renderResult(r, extra) {
   // keep-browsing tiles (links to the main website)
   const explore = document.createElement('div');
   explore.className = 'explore';
-  explore.innerHTML = '<div class="explore-title">What\'s next? Keep exploring 👇</div>';
+  explore.innerHTML = '<div class="explore-title">What\'s next?</div>';
   const eg = document.createElement('div');
   eg.className = 'explore-grid';
   for (const item of EXPLORE_LINKS) {
